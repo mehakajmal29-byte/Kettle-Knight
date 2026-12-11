@@ -1,0 +1,27 @@
+{
+  "name": "Kettle Knight: Bug Siege",
+  "short_name": "Kettle Knight",
+  "description": "A bullet-heaven survival game: a tiny kettle hero defends a tea garden from endless swarms of bugs. Survive 15 minutes and topple the Locust Queen.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#1c1230",
+  "theme_color": "#1c1230",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/screenshots/phone-swarm.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Kettle Knight fighting a swarm of bugs" },
+    { "src": "assets/screenshots/wide-swarm.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "A swarm of bugs closing in on the tea garden" },
+    { "src": "assets/screenshots/wide-boss.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Boss fight against the Locust Queen" }
+  ]
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Kettle Knight: Bug Siege</title>
+  <meta name="description" content="A bullet-heaven survival game: a tiny kettle hero defends a tea garden from endless swarms of bugs. Survive 15 minutes and topple the Locust Queen.">
+  <meta name="theme-color" content="#1c1230">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <!-- Install on phones: iPhone/iPad home screen -->
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kettle Knight">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <!-- Install on phones and computers: the app manifest (only on a real website, not in the desktop app) -->
+  <script>if (/^https?:$/.test(location.protocol)) { var mf = document.createElement('link'); mf.rel = 'manifest'; mf.href = 'manifest.webmanifest'; document.head.appendChild(mf); }</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Kettle Knight game area"></canvas>
+
+  <button id="btn-pause" class="icon-btn hidden" aria-label="Pause">&#10074;&#10074;</button>
+  <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+  <div id="toasts"></div>
+
+  <section id="scr-loading" class="screen show">
+    <div class="spinner"></div>
+    <p class="muted">Putting the kettle on&hellip;</p>
+  </section>
+
+  <section id="scr-menu" class="screen">
+    <div class="menu">
+      <div class="logo">
+        <div class="logo-1">KETTLE KNIGHT</div>
+        <div class="logo-2">BUG SIEGE</div>
+      </div>
+      <div class="menu-cols">
+        <div class="col">
+          <h3>Choose your hero</h3>
+          <div id="char-list" class="char-list"></div>
+          <h3>Choose a stage</h3>
+          <div id="stage-list" class="stage-list"></div>
+        </div>
+        <div class="col side">
+          <button class="btn primary big" id="btn-play">Start run</button>
+          <button class="btn" id="btn-shop">Pantry (upgrades) <span id="menu-coins" class="coins"></span></button>
+          <button class="btn" id="btn-goals">Goals <span id="menu-goals" class="muted"></span></button>
+          <button class="btn" id="btn-help">How to play</button>
+          <button class="btn" id="btn-settings">Settings</button>
+          <button class="btn install hidden" id="btn-install">Install as an app</button>
+          <button class="btn ghost hidden" id="btn-exit">Quit game</button>
+          <div class="records" id="records"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scr-help" class="screen dim">
+    <div class="panel">
+      <h2>How to play</h2>
+      <ul class="help">
+        <li><b>Move</b> with WASD or the arrow keys, a gamepad stick, or by holding the mouse button. On a touch screen, drag anywhere.</li>
+        <li><b>Your weapons fire by themselves.</b> Your job is to keep moving and stay out of the swarm.</li>
+        <li><b>Collect tea leaves</b> that bugs drop to gain experience. Each level lets you pick a new weapon or an upgrade.</li>
+        <li><b>Max a weapon to level 8</b> and own its partner upgrade, then open a chest to <b>evolve</b> it into something much stronger.</li>
+        <li><b>Stink Bugs and bosses drop chests.</b> Samosas heal you; a tea strainer pulls in every leaf on the map.</li>
+        <li><b>Survive 15 minutes</b> and defeat the Locust Queen to win. Coins you collect buy permanent upgrades in the Pantry.</li>
+      </ul>
+      <p class="muted center">Pause: Esc or P (Start on a gamepad) &middot; Level-up cards: keys 1, 2, 3 &middot; Fullscreen: F11</p>
+      <button class="btn primary" data-back>Got it</button>
+    </div>
+  </section>
+
+  <section id="scr-install" class="screen dim">
+    <div class="panel">
+      <h2>Install Kettle Knight</h2>
+      <p class="center muted">Free. It gets its own icon, opens full screen and works without internet.</p>
+      <ol class="steps" id="inst-ios">
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button (a square with an arrow). On iOS 26, tap <b>&bull;&bull;&bull;</b> next to the address bar first, then <b>Share</b>.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Keep <b>Open as Web App</b> switched on, then tap <b>Add</b>.</li>
+      </ol>
+      <ol class="steps hidden" id="inst-android">
+        <li>Open this page in <b>Chrome</b>. If you came from another app, use its menu to pick <b>Open in Chrome</b>.</li>
+        <li>Tap the menu button (<b>&#8942;</b>) at the top right.</li>
+        <li>Tap <b>Install app</b> or <b>Add to Home screen</b>, then tap <b>Install</b>.</li>
+      </ol>
+      <button class="btn primary" data-back>Got it</button>
+    </div>
+  </section>
+
+  <section id="scr-settings" class="screen dim">
+    <div class="panel">
+      <h2>Settings</h2>
+      <div class="setting"><span>Music</span><button class="toggle" id="set-music"></button></div>
+      <div class="setting"><span>Sound effects</span><button class="toggle" id="set-sfx"></button></div>
+      <div class="setting"><span>Screen shake</span><button class="toggle" id="set-shake"></button></div>
+      <div class="setting"><span>Damage numbers</span><button class="toggle" id="set-numbers"></button></div>
+      <div class="setting"><span>High-quality graphics</span><button class="toggle" id="set-quality"></button></div>
+      <div class="setting" id="row-full"><span>Fullscreen</span><button class="toggle" id="set-full"></button></div>
+      <button class="btn danger small" id="btn-reset">Reset all progress</button>
+      <button class="btn primary" data-back>Done</button>
+      <p class="muted center tiny">Kettle Knight <span id="version"></span></p>
+    </div>
+  </section>
+
+  <section id="scr-shop" class="screen dim">
+    <div class="panel wide">
+      <h2>The Pantry</h2>
+      <p class="center coins big-coins"><span id="shop-coins">0</span> coins</p>
+      <div id="shop-list" class="shop-list"></div>
+      <button class="btn primary" data-back>Back</button>
+    </div>
+  </section>
+
+  <section id="scr-goals" class="screen dim">
+    <div class="panel wide">
+      <h2>Goals</h2>
+      <div id="goal-list" class="shop-list"></div>
+      <button class="btn primary" data-back>Back</button>
+    </div>
+  </section>
+
+  <section id="scr-pause" class="screen dim">
+    <div class="panel">
+      <h2>Paused</h2>
+      <div id="pause-build" class="build"></div>
+      <button class="btn primary big" id="btn-resume">Resume</button>
+      <button class="btn" id="btn-pause-help">How to play</button>
+      <button class="btn" id="btn-pause-settings">Settings</button>
+      <button class="btn ghost" id="btn-giveup">End run (keep coins)</button>
+    </div>
+  </section>
+
+  <section id="scr-level" class="screen dim">
+    <div class="level-wrap">
+      <div class="lv-title" id="lv-title">Level up!</div>
+      <div class="cards" id="lv-cards"></div>
+      <button class="btn small ghost" id="btn-reroll">Reroll</button>
+    </div>
+  </section>
+
+  <section id="scr-chest" class="screen dim">
+    <div class="panel">
+      <h2 class="gold">Treasure!</h2>
+      <div id="chest-items" class="chest-items"></div>
+      <button class="btn primary big" id="btn-chest-ok">Continue</button>
+    </div>
+  </section>
+
+  <section id="scr-victory" class="screen dim">
+    <div class="panel">
+      <h2 class="gold">The Locust Queen has fallen!</h2>
+      <p class="center">The tea garden is safe. Keep fighting in endless mode for a higher score, or finish the run now.</p>
+      <button class="btn primary big" id="btn-endless">Keep going (endless)</button>
+      <button class="btn" id="btn-finish">Finish run</button>
+    </div>
+  </section>
+
+  <section id="scr-over" class="screen dim">
+    <div class="panel">
+      <div class="pill hidden" id="over-best">New record!</div>
+      <h2 id="over-title">The bugs got you!</h2>
+      <div class="stat-grid">
+        <div><span>Survived</span><b id="over-time">0:00</b></div>
+        <div><span>Bugs defeated</span><b id="over-kills">0</b></div>
+        <div><span>Level</span><b id="over-level">1</b></div>
+        <div><span>Coins earned</span><b id="over-coins" class="coins">0</b></div>
+      </div>
+      <button class="btn primary big" id="btn-again">Play again</button>
+      <button class="btn" id="btn-menu">Main menu</button>
+    </div>
+  </section>
+
+  <section id="scr-confirm" class="screen dim">
+    <div class="panel">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p class="center" id="confirm-text"></p>
+      <button class="btn danger" id="btn-yes">Yes</button>
+      <button class="btn primary" id="btn-no">Cancel</button>
+    </div>
+  </section>
+
+  <script src="js/utils.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
